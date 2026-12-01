@@ -87,3 +87,41 @@ for n in TAMANHOS:
 
     # Exibe a quantidade de elementos e o tempo de execução.
     print(f"{n} elementos: {tempo:.6f} s")
+
+
+# Exibe os elementos encontrados nas listas uniformes.
+print("Elementos encontrados - dados uniformes")
+
+for n in TAMANHOS:
+
+    # Define o elemento que será procurado.
+    alvo = uniformes[n][len(uniformes[n]) // 2]
+
+    # Ordena a lista e realiza a busca por interpolação.
+    ordenada = insertion_sort(uniformes[n].copy())
+    indice = busca_interpolacao(ordenada, alvo)
+
+    # Exibe o elemento encontrado.
+    if indice != -1:
+        print(f"{n} elementos: alvo encontrado = {ordenada[indice]}")
+    else:
+        print(f"{n} elementos: alvo não encontrado")
+
+
+# Exibe os elementos encontrados nas listas não uniformes.
+print("Elementos encontrados - dados não uniformes")
+
+for n in TAMANHOS:
+
+    # Define o elemento que será procurado.
+    alvo = nao_uniformes[n][len(nao_uniformes[n]) // 2]
+
+    # Ordena a lista e realiza a busca por interpolação.
+    ordenada = insertion_sort(nao_uniformes[n].copy())
+    indice = busca_interpolacao(ordenada, alvo)
+
+    # Exibe o elemento encontrado.
+    if indice != -1:
+        print(f"{n} elementos: alvo encontrado = {ordenada[indice]}")
+    else:
+        print(f"{n} elementos: alvo não encontrado")
