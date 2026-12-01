@@ -1,5 +1,5 @@
 # Importa a biblioteca utilizada para medir o tempo de execução.
-import time
+import timeit
 
 # Importa os tamanhos das listas, a função de geração dos dados
 # e a função de busca por interpolação.
@@ -39,55 +39,48 @@ def selection_sort(lista):
     return lista
 
 
-# Função responsável por ordenar as listas de um tipo de dado,
-# exibir o tempo da ordenação e, em seguida, realizar a busca
-# por interpolação na lista ordenada.
-def executar(titulo, dados):
+# Função responsável por ordenar a lista e realizar uma busca.
+def ordenar_e_buscar(lista):
 
-    # Exibe o título dos testes.
-    print(titulo)
+    # Cria uma cópia da lista original e realiza a ordenação.
+    # Assim, a lista original permanece preservada.
+    ordenada = selection_sort(lista.copy())
 
-    # Percorre todos os tamanhos de listas definidos em TAMANHOS.
-    for n in TAMANHOS:
+    # Seleciona o elemento localizado no meio da lista original.
+    # Esse valor será utilizado como alvo da busca.
+    alvo = lista[len(lista) // 2]
 
-        # Marca o instante de início da ordenação.
-        inicio = time.perf_counter()
-
-        # Ordena uma cópia da lista para preservar a lista original.
-        ordenada = selection_sort(dados[n].copy())
-
-        # Calcula o tempo gasto na ordenação.
-        tempo = time.perf_counter() - inicio
-
-        # Exibe a quantidade de elementos e o tempo da ordenação.
-        # :.6f limita a apresentação do tempo a seis casas decimais.
-        print(f"{n} elementos: {tempo:.6f} s")
-
-        # Seleciona como alvo o valor que está na posição 6 da lista original.
-        # Como todas as listas têm pelo menos 50 elementos, essa posição sempre existe.
-        alvo = dados[n][6]
-
-        # Marca o instante de início da busca.
-        inicio = time.perf_counter()
-
-        # Realiza a busca por interpolação na lista ordenada.
-        # Retorna a posição encontrada ou -1 caso não encontre.
-        posicao = busca_interpolacao(ordenada, alvo)
-
-        # Calcula o tempo gasto na busca.
-        tempo = time.perf_counter() - inicio
-
-        # Exibe o valor procurado, a posição encontrada e o tempo da busca.
-        print(f"  busca por interpolação: alvo {alvo} na posição {posicao} - {tempo:.6f} s")
+    # Executa a busca por interpolação na lista ordenada.
+    # Retorna a posição do elemento ou -1 caso não seja encontrado.
+    return busca_interpolacao(ordenada, alvo)
 
 
-# Gera duas categorias de listas:
-# uniformes: números distribuídos de maneira uniforme.
-# nao_uniformes: números distribuídos de maneira não uniforme.
+# Gera as listas com distribuição uniforme e não uniforme.
 uniformes, nao_uniformes = gerar_listas()
 
-# Executa a ordenação e a busca com os dados uniformes.
-executar("Selection Sort - dados uniformes", uniformes)
 
-# Executa a ordenação e a busca com os dados não uniformes.
-executar("Selection Sort - dados não uniformes", nao_uniformes)
+# Exibe o título dos testes realizados com dados uniformes.
+print("Selection Sort - dados uniformes")
+
+# Percorre todos os tamanhos de listas definidos.
+for n in TAMANHOS:
+
+    # Mede o tempo necessário para ordenar a lista
+    # e realizar a busca por interpolação.
+    tempo = timeit.timeit(lambda: ordenar_e_buscar(uniformes[n]), number=1)
+
+    # Exibe a quantidade de elementos e o tempo de execução.
+    print(f"{n} elementos: {tempo:.6f} s")
+
+
+# Exibe o título dos testes realizados com dados não uniformes.
+print("Selection Sort - dados não uniformes")
+
+# Percorre todos os tamanhos de listas definidos.
+for n in TAMANHOS:
+
+    # Mede o tempo de execução utilizando listas não uniformes.
+    tempo = timeit.timeit(lambda: ordenar_e_buscar(nao_uniformes[n]), number=1)
+
+    # Exibe a quantidade de elementos e o tempo de execução.
+    print(f"{n} elementos: {tempo:.6f} s")
