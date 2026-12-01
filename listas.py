@@ -97,5 +97,5 @@ def busca_interpolacao(lista, alvo):
             # atualiza o limite superior para a posição anterior.
             alto = pos - 1
 
-    # Retorna -1 caso o elemento não seja encontrado.
+    #Retorna -1 caso o elemento não seja encontrado.
     return -1
