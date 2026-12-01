@@ -1,5 +1,5 @@
 # Importa a biblioteca utilizada para medir o tempo de execução.
-import timeit
+import time
 
 # Importa os tamanhos, a função de geração de listas
 # e o algoritmo de busca por interpolação.
@@ -72,48 +72,56 @@ def merge_sort(lista):
     return resultado
 
 
-# Função responsável por ordenar a lista e realizar uma busca.
-def ordenar_e_buscar(lista):
+# Função responsável por ordenar as listas de um tipo de dado,
+# exibir o tempo da ordenação e, em seguida, realizar a busca
+# por interpolação na lista ordenada.
+def executar(titulo, dados):
 
-    # Ordena a lista utilizando o algoritmo Merge Sort.
-    ordenada = merge_sort(lista)
+    # Exibe o título dos testes.
+    print(titulo)
 
-    # Seleciona o elemento localizado no meio da lista original
-    # para utilizá-lo como valor de busca.
-    alvo = lista[len(lista) // 2]
+    # Percorre todos os tamanhos de listas definidos em TAMANHOS.
+    for n in TAMANHOS:
 
-    # Executa a busca por interpolação na lista ordenada.
-    # Retorna a posição encontrada ou -1.
-    return busca_interpolacao(ordenada, alvo)
+        # Marca o instante de início da ordenação.
+        inicio = time.perf_counter()
+
+        # Ordena a lista. O Merge Sort retorna uma nova lista,
+        # então a lista original não é alterada.
+        ordenada = merge_sort(dados[n])
+
+        # Calcula o tempo gasto na ordenação.
+        tempo = time.perf_counter() - inicio
+
+        # Exibe a quantidade de elementos e o tempo da ordenação.
+        # :.6f limita a apresentação do tempo a seis casas decimais.
+        print(f"{n} elementos: {tempo:.6f} s")
+
+        # Seleciona como alvo o valor que está na posição 6 da lista original.
+        # Como todas as listas têm pelo menos 50 elementos, essa posição sempre existe.
+        alvo = dados[n][6]
+
+        # Marca o instante de início da busca.
+        inicio = time.perf_counter()
+
+        # Realiza a busca por interpolação na lista ordenada.
+        # Retorna a posição encontrada ou -1 caso não encontre.
+        posicao = busca_interpolacao(ordenada, alvo)
+
+        # Calcula o tempo gasto na busca.
+        tempo = time.perf_counter() - inicio
+
+        # Exibe o valor procurado, a posição encontrada e o tempo da busca.
+        print(f"  busca por interpolação: alvo {alvo} na posição {posicao} - {tempo:.6f} s")
 
 
-# Gera as listas com distribuição uniforme e não uniforme.
+# Gera duas categorias de listas:
+# uniformes: números distribuídos de maneira uniforme.
+# nao_uniformes: números distribuídos de maneira não uniforme.
 uniformes, nao_uniformes = gerar_listas()
 
+# Executa a ordenação e a busca com os dados uniformes.
+executar("Merge Sort - dados uniformes", uniformes)
 
-# Exibe o título dos testes com dados uniformes.
-print("Merge Sort - dados uniformes")
-
-# Percorre os tamanhos das listas definidos no arquivo listas.py.
-for n in TAMANHOS:
-
-    # Mede o tempo de execução da ordenação seguida da busca.
-    # number=1 determina que a operação será executada uma vez.
-    tempo = timeit.timeit(lambda: ordenar_e_buscar(uniformes[n]), number=1)
-
-    # Exibe a quantidade de elementos e o tempo gasto.
-    print(f"{n} elementos: {tempo:.6f} s")
-
-
-# Exibe o título dos testes com dados não uniformes.
-print("Merge Sort - dados não uniformes")
-
-# Percorre novamente todos os tamanhos de listas.
-for n in TAMANHOS:
-
-    # Mede o tempo necessário para ordenar e buscar
-    # nas listas com distribuição não uniforme.
-    tempo = timeit.timeit(lambda: ordenar_e_buscar(nao_uniformes[n]), number=1)
-
-    # Exibe a quantidade de elementos e o tempo gasto.
-    print(f"{n} elementos: {tempo:.6f} s")
+# Executa a ordenação e a busca com os dados não uniformes.
+executar("Merge Sort - dados não uniformes", nao_uniformes)
